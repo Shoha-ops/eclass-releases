@@ -1,0 +1,46 @@
+name: Календарь
+
+on:
+  schedule:
+    - cron: "17 1 * * *" # каждый день в 06:17 по Ташкенту
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["override.json", "scripts/**", ".github/workflows/calendar.yml"]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: calendar
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements.txt
+      - run: python scripts/build_calendar.py
+      - name: Сохранить, если изменился
+        run: |
+          if git diff --quiet -- calendar.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "calendar.json: новые даты" -- calendar.json
+          git pull --rebase && git push
+      - name: Сообщить о проблеме
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: "Календарь: нужна проверка"
+        run: |
+          open=$(gh issue list --state open --json number,title --jq ".[] | select(.title == \"$TITLE\") | .number" | head -1)
+          if [ -s problems.md ]; then
+            if [ -z "$open" ]; then gh issue create --title "$TITLE" --body-file problems.md
+            elif [ "$(gh issue view "$open" --json body --jq .body)" != "$(cat problems.md)" ]; then gh issue edit "$open" --body-file problems.md && gh issue comment "$open" --body-file problems.md
+            fi
+          elif [ -n "$open" ]; then gh issue close "$open" --comment "Всё сошлось."
+          fi

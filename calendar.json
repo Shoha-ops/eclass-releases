@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "updated": "2026-12-22T21:00:00Z",
+  "checked": "2026-12",
+  "source": "https://inha.uz/wp-content/uploads/2026/06/2026-2027-academic-calendar-2.pdf",
+  "terms": [
+    {"id": "fall", "from": "2026-09-07", "to": "2026-12-25"},
+    {"id": "winter", "from": "2027-01-11", "to": "2027-01-29"},
+    {"id": "spring", "from": "2027-02-15", "to": "2027-06-04"},
+    {"id": "summer", "from": "2027-06-21", "to": "2027-07-09"}
+  ],
+  "periods": [
+    {"kind": "midterm", "from": "2026-10-26", "to": "2026-10-30", "classes": true},
+    {"kind": "final", "from": "2026-12-14", "to": "2026-12-18", "classes": false},
+    {"kind": "makeup", "from": "2026-12-21", "to": "2026-12-25", "classes": false},
+    {"kind": "midterm", "from": "2027-04-05", "to": "2027-04-09", "classes": true},
+    {"kind": "final", "from": "2027-05-24", "to": "2027-05-28", "classes": false},
+    {"kind": "makeup", "from": "2027-05-31", "to": "2027-06-04", "classes": false}
+  ],
+  "daysOff": [],
+  "notices": [],
+  "base": {"terms": [{"id": "fall", "from": "2026-09-07", "to": "2026-12-25"}, {"id": "winter", "from": "2027-01-11", "to": "2027-01-29"}, {"id": "spring", "from": "2027-02-15", "to": "2027-06-04"}, {"id": "summer", "from": "2027-06-21", "to": "2027-07-09"}], "periods": [{"kind": "midterm", "from": "2026-10-26", "to": "2026-10-30"}, {"kind": "final", "from": "2026-12-14", "to": "2026-12-18"}, {"kind": "makeup", "from": "2026-12-21", "to": "2026-12-25"}, {"kind": "midterm", "from": "2027-04-05", "to": "2027-04-09"}, {"kind": "final", "from": "2027-05-24", "to": "2027-05-28"}, {"kind": "makeup", "from": "2027-05-31", "to": "2027-06-04"}]}
+}
